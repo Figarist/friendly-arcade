@@ -996,7 +996,7 @@
         'cases.lego.title': 'LEGO WeDo 2.0 Catalog',
         'cases.lego.desc': 'Популярный бесплатный каталог инструкций для учителей робототехники и STEM-школ. Мультиязычность, Gacha-рулетка, фильтры и поиск без Интернета.',
         'cases.studio3d.badge': '3D CAD • THREE.JS',
-        'cases.studio3d.title': '3D Кузня Чудес (3D Club Studio)',
+        'cases.studio3d.title': '3D Кузница Чудес (3D Club Studio)',
         'cases.studio3d.desc': 'Автономная школьная 3D-веб-студия моделирования для учеников 2–6 классов. Генераторы вокселей, оптических иллюзий, механики и экспорт print-safe STL.',
         'cases.bouncy.badge': 'PWA • СВЕТЛАЯ ТЕМА',
         'cases.bouncy.title': 'Тихий класс',
@@ -1045,7 +1045,7 @@
         'quickstart.snippet': '<!-- 1. Подключение единого файла стилей -->\n<link rel="stylesheet" href="friendly-arcade.css">\n\n<!-- 2. Пример готовой аркадной карточки -->\n<div class="card">\n  <div class="card-img-wrap">\n    <span class="badge badge--new">NEW</span>\n    <img src="model.png" alt="LEGO Модель">\n  </div>\n  <div class="card-body">\n    <h3 class="card-title">Робот-Паук 3000</h3>\n    <p class="card-desc">Пошаговая инструкция для уроков робототехники.</p>\n    <div class="card-footer">\n      <span class="pill pill--ok">⭐ 2-4 класс</span>\n      <button class="btn btn--primary btn--sm">Открыть инструкцию</button>\n    </div>\n  </div>\n</div>',
         'author.badge': 'АВТОР',
         'author.name': 'Игорь Сивочка (Ihor Sivochka)',
-        'author.bio': 'Автор открытого каталога инструкций LEGO WeDo 2.0, автономной веб-студии «3D Кузня Чудес» и дизайн-системы Friendly Arcade UI.',
+        'author.bio': 'Автор открытого каталога инструкций LEGO WeDo 2.0, автономной веб-студии «3D Кузница Чудес» и дизайн-системы Friendly Arcade UI.',
         'author.siteBtn': '🌐 Персональный сайт sivochka.com ↗',
         'author.repoBtn': '⭐ GitHub Репозиторий ↗',
         'modal.title': '🎮 Friendly Arcade Модальное Окно',
@@ -1162,11 +1162,12 @@
     // I18N_DICTIONARY_END
 
     const SUPPORTED_LANGS = ['uk', 'en', 'pl', 'ru', 'ko'];
-    let currentLang = 'uk';
+    const DEFAULT_LANG = 'en';
+    let currentLang = DEFAULT_LANG;
 
     function t(key, vars = {}) {
-      const dict = I18N[currentLang] || I18N.uk;
-      let str = dict[key] ?? I18N.uk[key] ?? key;
+      const dict = I18N[currentLang] || I18N[DEFAULT_LANG];
+      let str = dict[key] ?? I18N[DEFAULT_LANG][key] ?? key;
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll(`{${k}}`, v);
       }
@@ -1181,7 +1182,7 @@
     }
 
     function applyLanguage(lang, persist = true) {
-      if (!SUPPORTED_LANGS.includes(lang)) lang = 'uk';
+      if (!SUPPORTED_LANGS.includes(lang)) lang = DEFAULT_LANG;
       currentLang = lang;
       document.documentElement.lang = lang;
 
@@ -1219,9 +1220,14 @@
 
     (function initLanguage() {
       let initial = null;
+      let fromUrl = false;
       try {
-        const urlLang = new URLSearchParams(window.location.search).get('lang');
-        if (SUPPORTED_LANGS.includes(urlLang)) initial = urlLang;
+        const rawUrlLang = new URLSearchParams(window.location.search).get('lang');
+        const urlLang = rawUrlLang ? rawUrlLang.trim().toLowerCase().split(/[-_]/)[0] : '';
+        if (SUPPORTED_LANGS.includes(urlLang)) {
+          initial = urlLang;
+          fromUrl = true;
+        }
       } catch {}
       if (!initial) {
         try {
@@ -1229,11 +1235,22 @@
           if (SUPPORTED_LANGS.includes(saved)) initial = saved;
         } catch {}
       }
-      if (!initial) {
-        const nav = (navigator.language || '').slice(0, 2).toLowerCase();
-        if (SUPPORTED_LANGS.includes(nav)) initial = nav;
+      if (!initial && typeof navigator !== 'undefined') {
+        try {
+          const navList = Array.isArray(navigator.languages) && navigator.languages.length
+            ? navigator.languages
+            : (navigator.language ? [navigator.language] : []);
+          for (const raw of navList) {
+            if (typeof raw !== 'string') continue;
+            const code = raw.trim().toLowerCase().split(/[-_]/)[0];
+            if (SUPPORTED_LANGS.includes(code)) {
+              initial = code;
+              break;
+            }
+          }
+        } catch {}
       }
-      applyLanguage(initial || 'uk', false);
+      applyLanguage(initial || DEFAULT_LANG, fromUrl);
 
       const langSwitcher = document.querySelector('.lang-switcher');
       const langTrigger = document.getElementById('lang-trigger');
@@ -1255,7 +1272,13 @@
         document.querySelectorAll('.lang-option').forEach((btn) => {
           btn.addEventListener('click', () => {
             playBeep(520, 'sine');
-            applyLanguage(btn.dataset.lang, true);
+            const chosen = btn.dataset.lang;
+            applyLanguage(chosen, true);
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.set('lang', chosen);
+              window.history.replaceState(null, '', url.toString());
+            } catch {}
             setLangMenuOpen(false);
             langTrigger.focus();
           });
