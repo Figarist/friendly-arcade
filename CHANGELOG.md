@@ -2,6 +2,11 @@
 
 Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версії за [SemVer](https://semver.org/lang/uk/).
 
+## [Unreleased]
+
+### Виправлено
+- `.arcade-header`: `min-height` замість фіксованої `height: 72px`, а `.arcade-header-inner` переносить кнопки на другий рядок. На вузьких екранах (телефон, ~600px) кнопки шапки більше не виштовхують логотип за її межі.
+
 ## [2.1.0] — 2026-11-04
 
 ### Додано
