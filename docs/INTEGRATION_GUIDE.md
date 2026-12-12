@@ -5,7 +5,7 @@
 ## 1. Проєкт із Vite / npm
 
 ```bash
-npm install github:Figarist/friendly-arcade#v2.1.0
+npm install github:Figarist/friendly-arcade#v2.1.1
 ```
 
 ```css
@@ -25,7 +25,7 @@ npm install github:Figarist/friendly-arcade#v2.1.0
 1. Скопіюйте [`scripts/update-friendly-arcade.sh`](../scripts/update-friendly-arcade.sh) у свій репозиторій як `scripts/update-friendly-arcade.sh` і запустіть:
 
    ```bash
-   scripts/update-friendly-arcade.sh v2.1.0
+   scripts/update-friendly-arcade.sh v2.1.1
    ```
 
    З'явиться `vendor/friendly-arcade/` з `tokens.css`, `base.css`, `components.css` і `VERSION`.

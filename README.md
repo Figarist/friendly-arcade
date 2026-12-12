@@ -2,7 +2,7 @@
 
 [![Vanilla CSS](https://img.shields.io/badge/Pure_Vanilla-CSS3-blue?style=for-the-badge&logo=css3)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-success?style=for-the-badge)](https://github.com/Figarist/friendly-arcade)
-[![Version](https://img.shields.io/badge/version-2.1.0-00d26a?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-00d26a?style=for-the-badge)](CHANGELOG.md)
 [![WCAG AAA](https://img.shields.io/badge/Accessibility-WCAG_AAA-brightgreen?style=for-the-badge)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 [![100% Offline](https://img.shields.io/badge/Offline-100%25_Ready-yellow?style=for-the-badge)](https://github.com/Figarist/friendly-arcade)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](https://opensource.org/licenses/MIT)
@@ -37,7 +37,7 @@
 ### Варіант 1. Проєкт із Vite / npm (як «Тихий клас»)
 
 ```bash
-npm install github:Figarist/friendly-arcade#v2.1.0
+npm install github:Figarist/friendly-arcade#v2.1.1
 ```
 
 ```css
@@ -45,7 +45,7 @@ npm install github:Figarist/friendly-arcade#v2.1.0
 @import 'friendly-arcade/tokens.css';   /* або 'friendly-arcade' — весь бандл */
 ```
 
-Vite вбудовує файл у збірку, тож сайт лишається 100% офлайн. Завжди закріплюйте **тег** (`#v2.1.0`), а не гілку: нова палітра потрапить у продукт лише тоді, коли ви самі піднімете версію.
+Vite вбудовує файл у збірку, тож сайт лишається 100% офлайн. Завжди закріплюйте **тег** (`#v2.1.1`), а не гілку: нова палітра потрапить у продукт лише тоді, коли ви самі піднімете версію.
 
 ### Варіант 2. Статичний сайт без збирача (як LEGO Catalog і 3D Club Studio)
 
@@ -59,7 +59,7 @@ Vite вбудовує файл у збірку, тож сайт лишаєтьс
 Копію не редагують руками. Оновлення одною командою (скрипт лежить у [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md#2-статичний-сайт-без-збирача)):
 
 ```bash
-scripts/update-friendly-arcade.sh v2.1.0
+scripts/update-friendly-arcade.sh v2.1.1
 ```
 
 Скрипт кладе поруч файл `VERSION`, а GitHub Actions на кожному пуші звіряє копію з цим тегом.
